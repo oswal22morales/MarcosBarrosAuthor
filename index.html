@@ -53,6 +53,13 @@
     .follow-platform { display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; border: 1px solid #d9e1e4; border-radius: 5px; background: #fff; color: #33434c; font-weight: 600; }
     .follow-platform i { font-size: 20px; line-height: 1; }
     .follow-note { color: #68767d; font-size: 14px; margin: 20px 0 0; }
+    .upcoming-events { padding: 72px 0; background: #fff; }
+    .upcoming-events .section-title { text-align: center; }
+    .upcoming-events-panel { max-width: 760px; margin: 0 auto; padding: 26px 30px; border-left: 4px solid #ff8664; border-radius: 5px; background: #f5f7f8; color: #53616a; text-align: center; }
+    .upcoming-events-panel i { display: block; margin-bottom: 10px; color: #5c8eb0; font-size: 28px; }
+    .upcoming-events-panel p { margin: 0; }
+    body.home-page #main > section { padding: 88px 0; box-shadow: inset 0 1px 0 #e7ecee; }
+    @media (max-width: 767px) { body.home-page #main > section { padding: 64px 0; } }
       .language-welcome { border: 0; border-radius: 12px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
     .language-welcome .modal-body { padding: 42px 30px; }
     .language-welcome-eyebrow { color: #a35b47; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; }
@@ -80,7 +87,7 @@
   </style>
 </head>
 
-<body>
+<body class="home-page">
   <div class="modal fade" id="languageWelcome" tabindex="-1" aria-labelledby="languageWelcomeTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content language-welcome">
@@ -320,6 +327,19 @@
     </section><!-- End Testimonials Section -->
 
 
+    <section id="events" class="upcoming-events">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="events-heading">Upcoming Events</h2>
+          <p>Meet the author</p>
+        </div>
+        <div class="upcoming-events-panel" aria-live="polite">
+          <i class="bi bi-calendar-event" aria-hidden="true"></i>
+          <p id="events-message">Event details will be announced here soon.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Social profiles will be linked once the author's account URLs are available. -->
     <section id="follow" class="follow-author">
       <div class="container">
@@ -466,8 +486,31 @@
         if (about) { about.firstChild.textContent = labels[0] + ' '; }
         const workLabels = { en: ['Books', 'Chronicles', 'Poems'], es: ['Libros', 'Crónicas', 'Poemas'], por: ['Livros', 'Crônicas', 'Poemas'] }[language];
         document.querySelectorAll('[data-work-link]').forEach(function (link, index) { link.textContent = workLabels[index]; });
+        const workHeadingLabels = { en: 'Check His Work', es: 'Conoce su obra', por: 'Conheça sua obra' };
+        document.getElementById('check-link').textContent = workHeadingLabels[language];
+        const contactLabels = {
+          en: { nav: 'Contact Us', email: 'Email Us', send: 'Send Message', name: 'Your Name', mail: 'Your Mail', subject: 'Subject', message: 'Message' },
+          es: { nav: 'Contáctanos', email: 'Envíenos un email.', send: 'Enviar Mensaje', name: 'Tu Nombre', mail: 'Tu Mail', subject: 'Asunto', message: 'Mensaje' },
+          por: { nav: 'Contato', email: 'Envie-nos um email.', send: 'Enviar mensagem.', name: 'Seu Nome', mail: 'Seu Mail', subject: 'Assunto', message: 'Mensagem' }
+        }[language];
+        document.getElementById('contact-link').textContent = contactLabels.nav;
+        document.getElementById('contact-link2').textContent = contactLabels.nav;
+        document.getElementById('contact-link3').textContent = contactLabels.email;
+        document.getElementById('send-link').textContent = contactLabels.send;
+        document.getElementById('placeholder-name').placeholder = contactLabels.name;
+        document.getElementById('placeholder-mail').placeholder = contactLabels.mail;
+        document.getElementById('placeholder-subject').placeholder = contactLabels.subject;
+        document.getElementById('placeholder-message').placeholder = contactLabels.message;
         const selectors = ['.follow-author .section-title h2', '.follow-author .section-title p', '.follow-intro', '.follow-note'];
         selectors.forEach(function (selector, i) { const element = document.querySelector(selector); if (element) element.textContent = labels[i + 1]; });
+        const eventLabels = {
+          en: ['Upcoming Events', 'Meet the author', 'Event details will be announced here soon.'],
+          es: ['Próximos eventos', 'Conoce al autor', 'Pronto se anunciarán los detalles de los eventos.'],
+          por: ['Próximos eventos', 'Conheça o autor', 'Os detalhes dos eventos serão anunciados em breve.']
+        }[language];
+        document.getElementById('events-heading').textContent = eventLabels[0];
+        document.querySelector('#events .section-title p').textContent = eventLabels[1];
+        document.getElementById('events-message').textContent = eventLabels[2];
       }
       document.querySelectorAll('#language-menu li').forEach(function (item) {
         item.addEventListener('click', function (event) { event.preventDefault(); remember(item.id); });

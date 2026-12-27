@@ -1,7 +1,7 @@
 (() => {
   const hero = document.querySelector('#hero');
   if (!hero) return;
-  const slides = ['book', 'rio', 'san-diego'].map((name, index) => {
+  const slides = ['book', 'rio', 'san-diego', 'city-evening'].map((name, index) => {
     const slide = document.createElement('div');
     slide.className = 'hero-slide hero-slide-' + name + (index === 0 ? ' is-active' : '');
     slide.setAttribute('aria-hidden', 'true');
