@@ -58,6 +58,18 @@
     .upcoming-events-panel { max-width: 760px; margin: 0 auto; padding: 26px 30px; border-left: 4px solid #ff8664; border-radius: 5px; background: #f5f7f8; color: #53616a; text-align: center; }
     .upcoming-events-panel i { display: block; margin-bottom: 10px; color: #5c8eb0; font-size: 28px; }
     .upcoming-events-panel p { margin: 0; }
+    .archive-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+    .archive-preview-card { height: 100%; padding: 26px 28px; border-radius: 6px; background: #fff; box-shadow: 0 10px 28px rgba(20, 35, 44, .12); }
+    .archive-preview-card h3 { margin: 0 0 14px; color: #263d4d; font: 600 21px "Poppins", sans-serif; }
+    .archive-preview-list { list-style: none; margin: 0 0 18px; padding: 0; }
+    .archive-preview-list li { padding: 13px 0; border-top: 1px solid #e7ecee; }
+    .archive-preview-entry-title { display: block; color: #34434c; font-family: "Raleway", sans-serif; font-weight: 600; line-height: 1.5; }
+    .archive-preview-list time { display: block; margin-top: 4px; color: #78858c; font-size: 13px; }
+    .archive-preview-excerpt { margin: 8px 0 0; color: #5d6b72; font-size: 14px; line-height: 1.65; }
+    .archive-preview-more { display: inline-flex; gap: 8px; color: #5c8eb0; font-weight: 600; text-decoration: none; }
+    .archive-preview-more:hover, .archive-preview-more:focus-visible { color: #263d4d; text-decoration: underline; }
+    .archive-preview-empty { color: #6e7b82; font-size: 14px; }
+    @media (max-width: 767px) { .archive-preview-grid { grid-template-columns: 1fr; gap: 18px; } .archive-preview-card { padding: 22px; } }
     body.home-page #main > section { padding: 88px 0; box-shadow: inset 0 1px 0 #e7ecee; }
     @media (max-width: 767px) { body.home-page #main > section { padding: 64px 0; } }
       .language-welcome { border: 0; border-radius: 12px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
@@ -73,6 +85,9 @@
     .work-navigation a[aria-current] { color: #263d4d; border-bottom-color: #ff8664; }
     .work-navigation a:hover, .work-navigation a:focus-visible { color: #263d4d; }
     .work-navigation a:focus-visible { outline: 2px solid #ff8664; outline-offset: 4px; }
+    .works-announcement { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 24px; padding: 10px 15px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; background: rgba(255, 255, 255, .9); color: #344b58; font-size: 14px; font-weight: 600; }
+    .works-announcement i { color: #d87556; }
+    .works-announcement p { margin: 0; }
       .book-slider-controls { display: flex; justify-content: flex-end; gap: 10px; margin: 0 0 18px; }
     .book-slider-controls button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #9baeb6; border-radius: 50%; background: rgba(255,255,255,.84); color: #263d4d; font-size: 20px; }
     .book-slider-controls button:hover:not(:disabled), .book-slider-controls button:focus-visible { background: #263d4d; color: white; }
@@ -159,17 +174,17 @@
           <h2 id="books-link2" hidden>Books</h2>
           <p id="check-link">Check His Work</p>
           <nav class="work-navigation" aria-label="Explore the author's work">
-            <a href="#book-boxes" aria-current="page" data-work-link="books">Books</a>
             <a href="chronicles.html" data-work-link="chronicles">Chronicles</a>
-            <a href="poems.html" data-work-link="poems">Poems</a>
+            <a href="poems.html" id="poems-link" data-work-link="poems">Poems</a>
           </nav>
 
         </div>
-        <div class="book-slider-controls" aria-label="Book navigation">
+        <p class="works-announcement"><i class="bi bi-stars" aria-hidden="true"></i><span id="works-announcement-text">A new story every two weeks</span></p>
+        <div class="book-slider-controls" aria-label="Book navigation" hidden>
           <button type="button" id="books-prev" aria-label="Previous books" aria-controls="books-slider"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
           <button type="button" id="books-next" aria-label="Next books" aria-controls="books-slider"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         </div>
-        <div class="book-slider" id="books-slider" tabindex="0" aria-label="Books">
+        <div class="book-slider" id="books-slider" tabindex="0" aria-label="Books" hidden>
           <div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
             <div class="card">
               <img src="assets/img/book1.jfif" class="card-img-top" alt="...">
@@ -238,6 +253,19 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="archive-preview-grid" aria-label="Chronicles and poems previews">
+          <article class="archive-preview-card" aria-labelledby="chronicles-preview-heading">
+            <h3 id="chronicles-preview-heading">Chronicles</h3>
+            <ul class="archive-preview-list" id="chronicles-preview-list" aria-live="polite"></ul>
+            <a class="archive-preview-more" href="chronicles.html" id="chronicles-preview-more"><span id="chronicles-preview-more-label">Read all chronicles</span><span aria-hidden="true">→</span></a>
+          </article>
+          <article class="archive-preview-card" aria-labelledby="poems-preview-heading">
+            <h3 id="poems-preview-heading">Poems</h3>
+            <ul class="archive-preview-list" id="poems-preview-list" aria-live="polite"></ul>
+            <a class="archive-preview-more" href="poems.html" id="poems-preview-more"><span id="poems-preview-more-label">Read all poems</span><span aria-hidden="true">→</span></a>
+          </article>
         </div>
 
       </div>
@@ -484,8 +512,20 @@
         }[language];
         const about = document.querySelector('.hero-about-link');
         if (about) { about.firstChild.textContent = labels[0] + ' '; }
-        const workLabels = { en: ['Books', 'Chronicles', 'Poems'], es: ['Libros', 'Crónicas', 'Poemas'], por: ['Livros', 'Crônicas', 'Poemas'] }[language];
+        const workLabels = { en: ['Chronicles', 'Poems'], es: ['Crónicas', 'Poemas'], por: ['Crônicas', 'Poemas'] }[language];
         document.querySelectorAll('[data-work-link]').forEach(function (link, index) { link.textContent = workLabels[index]; });
+        const worksAnnouncementLabels = { en: 'A new story every two weeks', es: 'Una nueva historia cada dos semanas', por: 'Uma nova história a cada duas semanas' };
+        document.getElementById('works-announcement-text').textContent = worksAnnouncementLabels[language];
+        document.getElementById('chronicles-preview-heading').textContent = workLabels[0];
+        document.getElementById('poems-preview-heading').textContent = workLabels[1];
+        const previewLabels = {
+          en: ['Read all chronicles', 'Read all poems', 'No entries yet.'],
+          es: ['Leer todas las crónicas', 'Leer todos los poemas', 'Aún no hay publicaciones.'],
+          por: ['Ler todas as crônicas', 'Ler todos os poemas', 'Ainda não há publicações.']
+        }[language];
+        document.getElementById('chronicles-preview-more-label').textContent = previewLabels[0];
+        document.getElementById('poems-preview-more-label').textContent = previewLabels[1];
+        document.querySelectorAll('.archive-preview-empty').forEach(function (element) { element.textContent = previewLabels[2]; });
         const workHeadingLabels = { en: 'Check His Work', es: 'Conoce su obra', por: 'Conheça sua obra' };
         document.getElementById('check-link').textContent = workHeadingLabels[language];
         const contactLabels = {
@@ -550,6 +590,7 @@
       update();
     })();
   </script>
+  <script src="assets/js/home-previews.js" defer></script>
   <script src="assets/js/hero-carousel.js" defer></script>
 </body>
 
