@@ -75,7 +75,6 @@
           <li><a class="nav-link scrollto" href="index.html" id="about-nav-home">Home</a></li>
           <li><a class="nav-link scrollto active" href="aboutAuthor.html" id="about-nav-about">About</a></li>
           <li><a class="nav-link scrollto" href="chronicles.html" id="about-nav-chronicles">Chronicles</a></li>
-          <li><a class="nav-link scrollto" href="index.html#contact" id="about-nav-contact">Contact</a></li>
           <li class="dropdown"><a href="#" id="about-languages-toggle"><span id="about-nav-languages">Languages</span> <i class="bi bi-chevron-down" aria-hidden="true"></i></a>
             <ul aria-label="Languages">
               <li><a href="#" data-about-language="en" lang="en">English</a></li>
@@ -97,7 +96,7 @@
       <div class="container">
 
         <div class="d-flex justify-content-between align-items-center">
-          <h2>About The Author</h2>
+          <h2 id="bio-title">Meet the Author</h2>
           <ol>
           </ol>
         </div>
@@ -132,7 +131,6 @@
                   </div>
     
                   <div class="col-lg-6 col-md-8">
-                    <h3 id="bio-title">Meet the Author</h3>
                     <p id="bio-text" lang="en">Marcos Aurélio Barros is a Brazilian-American writer born in Rio de Janeiro. He discovered a love of reading as a boy, surrounded by books and the Sunday newspapers he read with his family. Rio's Carnival shaped his imagination, revealing the magic of stories told through its parade themes and allowing him to sail on imaginary caravels or travel through outer space. After moving to the United States, he studied in Los Angeles and San Francisco and settled in San Diego. His passion for writing took root during a trip to Europe, leading him to become a writer of poetic prose marked by the tropical magic that has become essential to his life.</p>
                     <p id="bio-text-middle" hidden></p>
                     <p id="bio-text-extra" hidden></p>
@@ -259,15 +257,14 @@
         document.getElementById('bio-title').lang = htmlLanguage;
         document.documentElement.lang = htmlLanguage;
         const navLabels = {
-          en: ['Home', 'About', 'Chronicles', 'Contact', 'Languages', 'About the Author', 'Author'],
-          es: ['Inicio', 'Sobre', 'Crónicas', 'Contacto', 'Idiomas', 'Sobre el autor', 'Autor'],
-          por: ['Início', 'Sobre', 'Crônicas', 'Contato', 'Idiomas', 'Sobre o autor', 'Autor']
-        }[language] || ['Home', 'About', 'Chronicles', 'Contact', 'Languages', 'About the Author', 'Author'];
-        ['about-nav-home', 'about-nav-about', 'about-nav-chronicles', 'about-nav-contact', 'about-nav-languages'].forEach(function (id, index) {
+          en: ['Home', 'About', 'Chronicles', 'Languages', 'About the Author', 'Author'],
+          es: ['Inicio', 'Sobre', 'Crónicas', 'Idiomas', 'Sobre el autor', 'Autor'],
+          por: ['Início', 'Sobre', 'Crônicas', 'Idiomas', 'Sobre o autor', 'Autor']
+        }[language] || ['Home', 'About', 'Chronicles', 'Languages', 'About the Author', 'Author'];
+        ['about-nav-home', 'about-nav-about', 'about-nav-chronicles', 'about-nav-languages'].forEach(function (id, index) {
           document.getElementById(id).textContent = navLabels[index];
         });
-        document.querySelector('.breadcrumbs h2').textContent = navLabels[5];
-        document.querySelector('#about-author .member-info span').textContent = navLabels[6];
+        document.querySelector('#about-author .member-info span').textContent = navLabels[5];
         try { localStorage.setItem(key, language); } catch (error) { /* The current selection remains usable. */ }
       }
       document.getElementById('about-languages-toggle').addEventListener('click', function (event) { event.preventDefault(); });

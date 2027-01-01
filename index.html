@@ -55,9 +55,26 @@
     .follow-note { color: #68767d; font-size: 14px; margin: 20px 0 0; }
     .upcoming-events { padding: 72px 0; background: #fff; }
     .upcoming-events .section-title { text-align: center; }
-    .upcoming-events-panel { max-width: 760px; margin: 0 auto; padding: 26px 30px; border-left: 4px solid #ff8664; border-radius: 5px; background: #f5f7f8; color: #53616a; text-align: center; }
-    .upcoming-events-panel i { display: block; margin-bottom: 10px; color: #5c8eb0; font-size: 28px; }
-    .upcoming-events-panel p { margin: 0; }
+    #check-link, #events-heading, #follow-heading { display: block; margin: 0; color: #000; font: 700 36px/1.2 "Poppins", sans-serif; text-transform: uppercase; }
+    #events-heading::after, #follow-heading::after { display: none; }
+    .event-carousel { position: relative; }
+    .event-card-grid { display: flex; gap: 22px; overflow-x: auto; padding: 4px 2px 22px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #b9c6cb #edf1f2; }
+    .event-card { display: flex; flex: 0 0 calc((100% - 44px) / 3); flex-direction: column; min-height: 100%; padding: 24px; border: 1px solid #e4e9eb; border-top: 3px solid #ff8664; border-radius: 6px; background: #fff; box-shadow: 0 8px 24px rgba(20, 35, 44, .07); scroll-snap-align: start; }
+    .event-card h3 { margin: 0 0 10px; color: #263d4d; font: 600 19px "Poppins", sans-serif; }
+    .event-card p { margin: 0 0 9px; color: #53616a; font-size: 14px; line-height: 1.6; }
+    .event-card .event-date { color: #a35b47; font-weight: 700; }
+    .event-card .event-venue { color: #68767d; }
+    .event-card .event-attendance { margin-top: auto; padding-top: 12px; color: #344b58; font-weight: 600; }
+    .event-card a { align-self: flex-start; margin-top: 12px; color: #5c8eb0; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .event-card a:hover, .event-card a:focus-visible { color: #263d4d; text-decoration: underline; }
+    .event-carousel-controls { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+    .event-carousel-controls button { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid #d9e1e4; border-radius: 50%; background: #fff; color: #344b58; font-size: 19px; transition: background .2s, color .2s, opacity .2s; }
+    .event-carousel-controls button:hover:not(:disabled), .event-carousel-controls button:focus-visible { background: #344b58; color: #fff; }
+    .event-carousel-controls button:focus-visible { outline: 2px solid #ff8664; outline-offset: 3px; }
+    .event-carousel-controls button:disabled { opacity: .4; cursor: default; }
+    @media (max-width: 991px) { .event-card { flex-basis: calc((100% - 22px) / 2); } }
+    @media (max-width: 575px) { .event-card { flex-basis: 86%; padding: 22px; } }
+    @media (prefers-reduced-motion: reduce) { .event-card-grid { scroll-behavior: auto; } }
     .archive-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
     .archive-preview-card { height: 100%; padding: 26px 28px; border-radius: 6px; background: #fff; box-shadow: 0 10px 28px rgba(20, 35, 44, .12); }
     .archive-preview-card h3 { margin: 0 0 14px; color: #263d4d; font: 600 21px "Poppins", sans-serif; }
@@ -136,7 +153,6 @@
           <li><a class="nav-link scrollto " id="chronicles-link" href="chronicles.html">Chronicles</a></li>
           <li><a class="nav-link scrollto " id="chronicles-link" href="poems.html">Poems</a></li>
           <li><a class="nav-link scrollto" id="about-link" href="aboutAuthor.html">About</a></li>
-          <li><a class="nav-link scrollto" id="contact-link" href="#contact">Contact Us</a></li>
           
           <li class="dropdown"><a id="languages-link" href="#"><span>Languages</span> <i class="bi bi-chevron-down"></i></a>
             <ul id="language-menu">
@@ -359,11 +375,13 @@
       <div class="container">
         <div class="section-title">
           <h2 id="events-heading">Upcoming Events</h2>
-          <p>Meet the author</p>
         </div>
-        <div class="upcoming-events-panel" aria-live="polite">
-          <i class="bi bi-calendar-event" aria-hidden="true"></i>
-          <p id="events-message">Event details will be announced here soon.</p>
+        <div class="event-carousel">
+          <div class="event-card-grid" id="events-list" role="region" aria-label="Upcoming events" tabindex="0"></div>
+          <div class="event-carousel-controls">
+            <button id="events-prev" type="button" aria-label="Previous events" disabled><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <button id="events-next" type="button" aria-label="Next events"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
         </div>
       </div>
     </section>
@@ -372,8 +390,7 @@
     <section id="follow" class="follow-author">
       <div class="container">
         <div class="section-title">
-          <h2>Follow</h2>
-          <p>Follow the author</p>
+          <h2 id="follow-heading">Follow the author</h2>
         </div>
         <p class="follow-intro">Stay connected with Marcos Aurélio Barros.</p>
         <div class="follow-platforms" aria-label="Social media platforms">
@@ -384,63 +401,6 @@
         <p class="follow-note">More profile links coming soon.</p>
       </div>
     </section>
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container" data-aos="fade-up"">
-
-    <div class=" section-title">
-        <h2 id="contact-link2">Contact Us</h2>        
-      </div>
-
-      <div class="row">
-
-        <div class="col-lg-6">
-
-          <div class="row">
-            <div class="col-md-12">
-              
-            </div>
-            <div class="col-md-6">
-              <div class="info-box mt-4">
-                <i class="bx bx-envelope"></i>
-                <h3 id="contact-link3">Email Us</h3>
-                <p>info@marcosbarros.com<br>contact@marcosbarros.com</p>
-              </div>
-            </div>        
-          </div>
-
-        </div>
-
-        <div class="col-lg-6 mt-4 mt-lg-0">
-          <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-            <div class="row">
-              <div class="col-md-6 form-group">
-                <input type="text" name="name" class="form-control"  id="placeholder-name" placeholder="Your Name"  required>
-              </div>
-              <div class="col-md-6 form-group mt-3 mt-md-0">
-                <input type="email" class="form-control" name="email"   id="placeholder-mail" placeholder="Your Email" required>
-              </div>
-            </div>
-            <div class="form-group mt-3">
-              <input type="text" class="form-control" name="subject"   id="placeholder-subject" placeholder="Subject" required>
-            </div>
-            <div class="form-group mt-3">
-              <textarea class="form-control" name="message" rows="5" id="placeholder-message" placeholder="Message" required></textarea>
-            </div>
-            <div class="my-3">
-              <div class="loading">Loading</div>
-              <div class="error-message"></div>
-              <div class="sent-message">Your message has been sent. Thank you!</div>
-            </div>
-            <div class="text-center"><button type="submit" id="send-link">Send Message</button></div>
-          </form>
-        </div>
-
-      </div>
-
-      </div>
-    </section><!-- End Contact Section -->
 
   </main><!-- End #main -->
 
@@ -528,29 +488,12 @@
         document.querySelectorAll('.archive-preview-empty').forEach(function (element) { element.textContent = previewLabels[2]; });
         const workHeadingLabels = { en: 'Check His Work', es: 'Conoce su obra', por: 'Conheça sua obra' };
         document.getElementById('check-link').textContent = workHeadingLabels[language];
-        const contactLabels = {
-          en: { nav: 'Contact Us', email: 'Email Us', send: 'Send Message', name: 'Your Name', mail: 'Your Mail', subject: 'Subject', message: 'Message' },
-          es: { nav: 'Contáctanos', email: 'Envíenos un email.', send: 'Enviar Mensaje', name: 'Tu Nombre', mail: 'Tu Mail', subject: 'Asunto', message: 'Mensaje' },
-          por: { nav: 'Contato', email: 'Envie-nos um email.', send: 'Enviar mensagem.', name: 'Seu Nome', mail: 'Seu Mail', subject: 'Assunto', message: 'Mensagem' }
-        }[language];
-        document.getElementById('contact-link').textContent = contactLabels.nav;
-        document.getElementById('contact-link2').textContent = contactLabels.nav;
-        document.getElementById('contact-link3').textContent = contactLabels.email;
-        document.getElementById('send-link').textContent = contactLabels.send;
-        document.getElementById('placeholder-name').placeholder = contactLabels.name;
-        document.getElementById('placeholder-mail').placeholder = contactLabels.mail;
-        document.getElementById('placeholder-subject').placeholder = contactLabels.subject;
-        document.getElementById('placeholder-message').placeholder = contactLabels.message;
-        const selectors = ['.follow-author .section-title h2', '.follow-author .section-title p', '.follow-intro', '.follow-note'];
-        selectors.forEach(function (selector, i) { const element = document.querySelector(selector); if (element) element.textContent = labels[i + 1]; });
-        const eventLabels = {
-          en: ['Upcoming Events', 'Meet the author', 'Event details will be announced here soon.'],
-          es: ['Próximos eventos', 'Conoce al autor', 'Pronto se anunciarán los detalles de los eventos.'],
-          por: ['Próximos eventos', 'Conheça o autor', 'Os detalhes dos eventos serão anunciados em breve.']
-        }[language];
-        document.getElementById('events-heading').textContent = eventLabels[0];
-        document.querySelector('#events .section-title p').textContent = eventLabels[1];
-        document.getElementById('events-message').textContent = eventLabels[2];
+        document.getElementById('follow-heading').textContent = labels[2];
+        document.querySelector('.follow-intro').textContent = labels[3];
+        document.querySelector('.follow-note').textContent = labels[4];
+        const eventHeadings = { en: 'Upcoming Events', es: 'Próximos eventos', por: 'Próximos eventos' };
+        document.getElementById('events-heading').textContent = eventHeadings[language];
+        window.dispatchEvent(new CustomEvent('site-language-change', { detail: { language: language } }));
       }
       document.querySelectorAll('#language-menu li').forEach(function (item) {
         item.addEventListener('click', function (event) { event.preventDefault(); remember(item.id); });
@@ -592,6 +535,7 @@
   </script>
   <script src="assets/js/home-previews.js" defer></script>
   <script src="assets/js/hero-carousel.js" defer></script>
+  <script src="assets/js/events.js" defer></script>
 </body>
 
 </html>
